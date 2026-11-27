@@ -1,5 +1,7 @@
 # F-150 3D Service Views
 
+**▶ Live site: https://dadetig.github.io/F150-3DModel-service-guide/**
+
 Interactive 3D exploded views of common service jobs on a 2015–2020 Ford F-150 with the 5.0 V8, modelled on a 2018 XLT SuperCrew 4x2.
 
 Pick a job, drag to orbit, pinch to zoom, tap a part to see what it is (and its Ford part number), and slide to take it apart in service order. The body colour can be changed to match your truck.
@@ -8,7 +10,9 @@ Jobs include front and rear brakes, front and rear suspension, battery, air filt
 
 ## Use it
 
-Open the site and use it in the browser. On a phone, use **Add to Home Screen** (Safari: Share menu; Chrome: ⋮ menu) to install it like an app; once loaded, it also works offline.
+**Open it here: https://dadetig.github.io/F150-3DModel-service-guide/**
+
+It runs in the browser. On a phone, use **Add to Home Screen** (Safari: Share menu; Chrome: ⋮ menu) to install it like an app; once loaded, it also works offline.
 
 ## Notes
 
