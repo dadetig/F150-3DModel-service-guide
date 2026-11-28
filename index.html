@@ -792,7 +792,7 @@ JOBS.pangasket = {
     part('pan', 'Oil pan', 'Plastic pan with a rear sump. Lower it level; it still holds some oil even after draining.', '#18191a', 1, [0,-260,0]);
     part('gasket', 'Pan gasket', 'Molded rubber gasket in a groove on the pan rail. Replace it every time the pan comes off.', '#2b2b2c', 2, [0,-120,0]);
     panGeo({pan:'pan', bolts:'bolts', gasket:'gasket'});
-    add('pan', cylA('z', 11, 80, 98, 140, -68, 24), 'oilCap'); add('pan', cylA('z', 17, 98, 106, 140, -68, 32), 'oilCap');
+    add('pan', cylA('x', 11, 156, 174, -68, 0, 24), 'oilCap'); add('pan', cylA('x', 17, 174, 182, -68, 0, 32), 'oilCap');
   },
   order:['bolts','pan','gasket','block'],
 };
@@ -926,40 +926,52 @@ JOBS.oil = {
   label:'Oil change', title:'Oil change', floor:-300, size:0.6,
   home:{p:[-1.0,-0.02,0.4], t:[0,-0.12,0]},
   steps:['Drain plug out and let it drain','Filter off (turn it counter-clockwise)'],
-  note:'The drain plug is the yellow plastic quarter-turn type in the side of the plastic pan, per parts listings and owner reports for 2017-on 5.0 trucks. Photos of this pan family put it at a rear corner of the sump; which side is still unconfirmed. Per Muse\'s notes: FL-500-S filter, about 8.8 qt with the filter. Check those against your owner\'s manual. Put a film of fresh oil on the new filter\'s gasket, and snug it by hand.',
+  note:'The drain plug is the yellow plastic quarter-turn type in the side of the plastic pan, per parts listings and owner reports for 2017-on 5.0 trucks. It sits in the rear end wall of the sump (confirmed by the owner). Per Muse\'s notes: FL-500-S filter, about 8.8 qt with the filter. Check those against your owner\'s manual. Put a film of fresh oil on the new filter\'s gasket, and snug it by hand.',
   build(){
-    part('block', 'Engine block (bottom)', 'Shown for context. The filter threads onto an adapter on the driver side at the front of the block.', '#b3b2ae', -1, [0,0,0]);
+    part('block', 'Engine block (bottom)', 'Shown for context. The oil filter adapter bolts to the front of the engine, below the crank pulley.', '#b3b2ae', -1, [0,0,0]);
     add('block', rbox(490, 60, 340, 10, 0, 30, 0), 'alu');
     part('pan', 'Oil pan', 'Plastic (composite) pan with a rear sump; 2017-on 5.0 trucks use a plastic pan. It stays on for an oil change.', '#18191a', -1, [0,0,0]);
     panGeo({pan:'pan', bolts:'pan', gasket:'pan'});
-    part('plug', 'Drain plug', 'Yellow plastic quarter-turn plug at a rear corner of the sump, in the side of the plastic pan (2017-on 5.0). Turn it a quarter turn and pull, and expect the oil to come out sideways and fast. The plug is easy to crack, so don\'t use a wrench on the wings, and fit a new O-ring each time.', '#d8b21e', 0, [0,0,150]);
-    add('plug', cylA('z', 11, 80, 98, 140, -68, 24), 'oilCap');
-    add('plug', cylA('z', 17, 98, 106, 140, -68, 32), 'oilCap');
-    add('plug', rbox(48, 12, 8, 3, 140, -68, 108), 'oilCap');
-    add('plug', new T.TorusGeometry(12, 1.6, 8, 32).translate(140, -68, 96), 'red');
+    part('plug', 'Drain plug', 'Yellow plastic quarter-turn plug in the rear end wall of the sump of the plastic pan (2017-on 5.0). Turn it a quarter turn and pull, and expect the oil to come out rearward and fast. The plug is easy to crack, so don\'t use a wrench on the wings, and fit a new O-ring each time.', '#d8b21e', 0, [150,0,0]);
+    // on the rear end wall of the sump (owner's correction, Nov 28), centred, pointing rearward
+    add('plug', cylA('x', 11, 156, 174, -68, 0, 24), 'oilCap');
+    add('plug', cylA('x', 17, 174, 182, -68, 0, 32), 'oilCap');
+    add('plug', rbox(8, 12, 48, 3, 184, -68, 0), 'oilCap');
+    add('plug', new T.TorusGeometry(12, 1.6, 8, 32).rotateY(Math.PI/2).translate(172, -68, 0), 'red');
     const dy = this.ctx ? -192 : 0;   // with the truck around it, the ground is 490 mm below the block
-    part('drainpan', 'Drain pan', 'Catch pan on the floor. Set it out to the side of the plug, because the plug is in the side of the pan and the oil arcs out sideways.', '#2a2b2e', -1, [0,0,0]);
-    add('drainpan', latheA('y', [[0,-298],[170,-298],[200,-292],[215,-255],[218,-250],[212,-250],[196,-286],[0,-292]], 64).translate(140, dy, 110), 'plastic', {side:1});
-    add('drainpan', cylA('y', 196, -280 + dy, -279 + dy, 140, 110, 64), 'oil', {noShadow:1});
+    part('drainpan', 'Drain pan', 'Catch pan on the floor. Set it behind the plug, because the plug is in the rear wall of the sump and the oil arcs out rearward.', '#2a2b2e', -1, [0,0,0]);
+    add('drainpan', latheA('y', [[0,-298],[170,-298],[200,-292],[215,-255],[218,-250],[212,-250],[196,-286],[0,-292]], 64).translate(270, dy, 0), 'plastic', {side:1});
+    add('drainpan', cylA('y', 196, -280 + dy, -279 + dy, 270, 0, 64), 'oil', {noShadow:1});
     part('stream', 'Draining oil', 'Let it drain until it slows to a drip before refitting the plug.', '#5a3406', -1, [0,0,0]);
-    const st = add('stream', tube([[140,-68,96],[140,-74,130],[140,-120,165],[140,-200 + dy/2,182],[140,-280 + dy,188]], 7, 32), 'oil', {noShadow:1}); st.visible = false;
-    part('filter', 'Oil filter', 'Spin-on FL-500-S per Muse\'s notes. Tilted on its adapter at the front of the block, driver side. Hold it upright as it comes off, since it\'s full of oil.', '#1d3f8f', 1, [0,0,0]);
-    { const g = new T.Group(); g.position.set(-208, -6, -70); g.rotation.z = -12*D; PARTS.filter.g.add(g);
+    const st = add('stream', tube([[172,-68,0],[206,-74,0],[241,-120,0],[258,-200 + dy/2,0],[264,-280 + dy,0]], 7, 32), 'oil', {noShadow:1}); st.visible = false;
+    // Filter stack at the front of the engine, below the crank pulley, per Ford's engine sheet (via Muse): the adapter
+    // housing (13) bolts to the front of the engine, the oil cooler (21) sits on the adapter's stud (22), and the filter
+    // (23) spins onto that stud through the cooler. In this frame the crank pulley is at x -342, y 160; the stack points
+    // forward and down. Exact angle and offset are approximate.
+    const FA = -60*D, FD = new T.Vector3(Math.sin(FA), -Math.cos(FA), 0), F0 = V3([-258, 40, 0]);
+    const onAxis = (geo, d) => geo.rotateZ(FA).translate(F0.x + FD.x*d, F0.y + FD.y*d, 0);
+    part('adapter', 'Oil filter adapter & cooler', 'Stay on the engine. The adapter housing bolts to the front of the engine; the oil cooler sits on its stud, and the filter spins onto that stud through the cooler.', '#8d8c88', -1, [0,0,0]);
+    add('adapter', rbox(70, 110, 120, 14, -232, 70, 0), 'alu');                                        // adapter housing on the engine front
+    add('adapter', onAxis(cylA('y', 30, -6, 4, 0, 0, 40), 0), 'alu');
+    add('adapter', onAxis(rbox(62, 34, 92, 10, 0, -22, 0), 0), 'aluDk');                               // oil cooler on the stud
+    add('adapter', onAxis(cylA('z', 6, -60, 60, 0, -22, 12), 0), 'aluDk');                            // cooler coolant pipes
+    add('adapter', onAxis(cylA('y', 8, -50, -36, 0, 0, 16), 0), 'zinc');                               // threaded stud end
+    part('filter', 'Oil filter', 'Spin-on FL-500-S at the bottom of the stack, below the crank pulley at the front of the engine. Turn it counter-clockwise. It points forward and down, so have the drain pan under it; it\'s full of oil.', '#1d3f8f', 1, [0,0,0]);
+    { const g = new T.Group(); g.position.copy(F0).addScaledVector(FD, 40); g.rotation.z = FA; PARTS.filter.g.add(g); g.userData.base = g.position.clone();
       const local = (geo, mk) => { const m = add('filter', geo, mk); PARTS.filter.g.remove(m); g.add(m); return m; };
-      local(cylA('y', 30, -6, 4, 0, 0, 40), 'alu');
       local(latheA('y', [[0,-12],[30,-12],[33,-15]], 48), 'steel');
       local(new T.TorusGeometry(27, 3, 10, 40).rotateX(Math.PI/2).translate(0, -12, 0), 'rubber');
       local(latheA('y', [[33,-15],[37,-20],[38,-24],[38.5,-28],[38,-34]], 64), 'filterB');
       local(latheA('y', [[38,-34],[39,-36],[38,-38],[38,-92],[37,-96]], 64), 'filterW');
       { const s = new T.Shape(); for (let i = 0; i < 30; i++){ const a = i*12*D, r = i%2 ? 39.5 : 36.5; i ? s.lineTo(r*Math.cos(a), r*Math.sin(a)) : s.moveTo(r, 0); } s.closePath();
         const f = new T.ExtrudeGeometry(s, {depth:10, bevelEnabled:true, bevelThickness:1.5, bevelSize:1, bevelSegments:2}); f.rotateX(Math.PI/2); f.translate(0, -94, 0); local(f, 'filterW'); }
-      g.userData.dir = new T.Vector3(Math.sin(-12*D), -Math.cos(12*D), 0).multiplyScalar(170);
+      g.userData.dir = FD.clone().multiplyScalar(170);
       JOBS.oil._fg = g; }
   },
   onEx(v){ const n = 2, k1 = Math.min(1, Math.max(0, v*n)), k2 = Math.min(1, Math.max(0, v*n - 1));
     const st = PARTS.stream.g.children[0]; st.visible = k1 > 0.55 && k2 < 0.98;
-    const g = JOBS.oil._fg; if (g){ const e = k2 < .5 ? 4*k2*k2*k2 : 1 - Math.pow(-2*k2+2, 3)/2; g.position.set(-208, -6, -70).addScaledVector(g.userData.dir, e); } },
-  order:['plug','filter','drainpan','stream','pan','block'],
+    const g = JOBS.oil._fg; if (g){ const e = k2 < .5 ? 4*k2*k2*k2 : 1 - Math.pow(-2*k2+2, 3)/2; g.position.copy(g.userData.base).addScaledVector(g.userData.dir, e); } },
+  order:['plug','filter','drainpan','stream','pan','adapter','block'],
 };
 // ---------------- Exhaust manifold (passenger side) ----------------
 JOBS.manifold = {
@@ -1992,7 +2004,8 @@ const PN = {
     coilBolts:[['Coil bolt, M5 × 27', 'W714507-S437', '8']] },
   battery: { battery:[['Motorcraft H6 AGM battery', 'BAGM-48H6-760', '1', 'group 48/H6, 70 Ah, 760 CCA']] },
   oil: { pan:[['Oil pan (includes drain plug & gasket)', 'JR3Z-6675-E'], ['Pan gasket', 'GR3Z-6710-A'], ['Pan bolt, M6 × 33', 'W718682-S450', '11'], ['Pan stud', 'W718676-S450']],
-    plug:[['Comes with the oil pan', 'JR3Z-6675-E']], filter:[['Oil filter', 'AA5Z-6714-A', '1', 'Motorcraft FL-500-S']] },
+    plug:[['Comes with the oil pan', 'JR3Z-6675-E']], filter:[['Oil filter', 'AA5Z-6714-A', '1', 'Motorcraft FL-500-S']],
+    adapter:[['Oil filter adapter', 'FL3Z-6881-C'], ['Oil cooler', 'ML3Z-6A642-E'], ['Filter stud', '2C2Z-6L626-AA']] },
   headbulbs: { liner:[['Wheel liner, right', 'FL3Z-16102-C'], ['Wheel liner, left', 'FL3Z-16103-C']],
     fasteners:[['Liner screw', 'W705392-S307'], ['U-nut', 'W708991-S439'], ['Plastic rivet', 'W716510-S300']], retainers:[['Push retainer', 'W705589-S']],
     low:[['Low beam bulb, H11', 'BM5Z-13N021-B', '2', 'vin']], high:[['High beam bulb, 9005', 'BE8Z-13N021-B', '2', 'vin']],
